@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" demote-non-dropping-particle="sort-only" page-range-format="expanded" default-locale="en-GB">
+  <info>
+    <title>IWA-Harvard</title>
+    <id>http://www.zotero.org/styles/iwa-harvard</id>
+    <link href="http://www.zotero.org/styles/iwa-harvard" rel="self"/>
+    <author>
+      <name>Custom IWA CSL</name>
+    </author>
+    <category citation-format="author-date"/>
+    <summary>IWA Harvard style for Journal of Water & Climate Change</summary>
+    <updated>2025-10-25T00:00:00+00:00</updated>
+  </info>
+
+  <!-- Author macros -->
+  <macro name="author">
+    <names variable="author">
+      <name and="symbol" name-as-sort-order="all" delimiter=", " initialize-with="." delimiter-precedes-last="never"/>
+    </names>
+  </macro>
+
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="symbol" delimiter=", " delimiter-precedes-last="never"/>
+      <substitute>
+        <text term="anonymous"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="title">
+    <choose>
+      <if type="book webpage graphic" match="any">
+        <text variable="title" font-style="italic"/>
+      </if>
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- In-text citation -->
+  <citation et-al-min="4" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=" ">
+        <text macro="author-short"/>
+        <text variable="issued" form="year"/>
+      </group>
+    </layout>
+  </citation>
+
+  <!-- Bibliography -->
+  <bibliography et-al-min="99" et-al-use-first="99">
+    <sort>
+      <key macro="author"/>
+      <key variable="title"/>
+    </sort>
+    <layout>
+      <text macro="author"/>
+      <text variable="issued" prefix=" (" suffix=")"/>
+      <text macro="title" prefix=" " suffix="."/>
+      <choose>
+        <if type="article-journal">
+          <text variable="container-title" font-style="italic" prefix=" "/>
+          <text variable="volume" font-weight="bold"/>
+          <text variable="issue" prefix="(" suffix=")"/>
+          <text variable="page" prefix=", " suffix="."/>
+        </if>
+      </choose>
+      <text variable="DOI" prefix=" doi:"/>
+    </layout>
+  </bibliography>
+</style>
